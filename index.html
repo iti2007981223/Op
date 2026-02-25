@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI — Advanced AI Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+</head>
+<body>
+
+    <!-- ========== SETTINGS MODAL ========== -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-cog"></i>
+                    <h2>Settings</h2>
+                </div>
+                <button class="modal-close" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- API Key Section -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-key"></i>
+                        <h3>OpenRouter API Key</h3>
+                    </div>
+                    <p class="section-desc">Enter your OpenRouter API key to power the AI assistant. Get your key at <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></p>
+                    <div class="api-key-input-wrapper">
+                        <input type="password" id="apiKeyInput" placeholder="sk-or-v1-xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+                        <button class="toggle-visibility" id="toggleApiKey">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="save-key-btn" id="saveApiKey">
+                            <i class="fas fa-check"></i> Save
+                        </button>
+                    </div>
+                    <div class="api-status" id="apiStatus">
+                        <span class="status-dot"></span>
+                        <span class="status-text">No API key configured</span>
+                    </div>
+                </div>
+
+                <!-- Model Selection -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Model</h3>
+                    </div>
+                    <p class="section-desc">Select which AI model to use for responses.</p>
+                    <div class="model-selector">
+                        <div class="model-category">
+                            <h4>🏆 Premium Models</h4>
+                            <div class="model-grid">
+                                <label class="model-card" data-model="openai/gpt-4o">
+                                    <input type="radio" name="model" value="openai/gpt-4o">
+                                    <div class="model-info">
+                                        <span class="model-name">GPT-4o</span>
+                                        <span class="model-provider">OpenAI</span>
+                                        <span class="model-badge premium">Premium</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="anthropic/claude-3.5-sonnet">
+                                    <input type="radio" name="model" value="anthropic/claude-3.5-sonnet">
+                                    <div class="model-info">
+                                        <span class="model-name">Claude 3.5 Sonnet</span>
+                                        <span class="model-provider">Anthropic</span>
+                                        <span class="model-badge premium">Premium</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="google/gemini-pro-1.5">
+                                    <input type="radio" name="model" value="google/gemini-pro-1.5">
+                                    <div class="model-info">
+                                        <span class="model-name">Gemini Pro 1.5</span>
+                                        <span class="model-provider">Google</span>
+                                        <span class="model-badge premium">Premium</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="meta-llama/llama-3.1-405b-instruct">
+                                    <input type="radio" name="model" value="meta-llama/llama-3.1-405b-instruct">
+                                    <div class="model-info">
+                                        <span class="model-name">Llama 3.1 405B</span>
+                                        <span class="model-provider">Meta</span>
+                                        <span class="model-badge premium">Premium</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="model-category">
+                            <h4>⚡ Fast & Efficient</h4>
+                            <div class="model-grid">
+                                <label class="model-card" data-model="openai/gpt-4o-mini">
+                                    <input type="radio" name="model" value="openai/gpt-4o-mini" checked>
+                                    <div class="model-info">
+                                        <span class="model-name">GPT-4o Mini</span>
+                                        <span class="model-provider">OpenAI</span>
+                                        <span class="model-badge fast">Fast</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="anthropic/claude-3-haiku">
+                                    <input type="radio" name="model" value="anthropic/claude-3-haiku">
+                                    <div class="model-info">
+                                        <span class="model-name">Claude 3 Haiku</span>
+                                        <span class="model-provider">Anthropic</span>
+                                        <span class="model-badge fast">Fast</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="google/gemini-flash-1.5">
+                                    <input type="radio" name="model" value="google/gemini-flash-1.5">
+                                    <div class="model-info">
+                                        <span class="model-name">Gemini Flash 1.5</span>
+                                        <span class="model-provider">Google</span>
+                                        <span class="model-badge fast">Fast</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="meta-llama/llama-3.1-70b-instruct">
+                                    <input type="radio" name="model" value="meta-llama/llama-3.1-70b-instruct">
+                                    <div class="model-info">
+                                        <span class="model-name">Llama 3.1 70B</span>
+                                        <span class="model-provider">Meta</span>
+                                        <span class="model-badge fast">Fast</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="model-category">
+                            <h4>🆓 Free Models</h4>
+                            <div class="model-grid">
+                                <label class="model-card" data-model="meta-llama/llama-3.1-8b-instruct:free">
+                                    <input type="radio" name="model" value="meta-llama/llama-3.1-8b-instruct:free">
+                                    <div class="model-info">
+                                        <span class="model-name">Llama 3.1 8B</span>
+                                        <span class="model-provider">Meta</span>
+                                        <span class="model-badge free">Free</span>
+                                    </div>
+                                </label>
+                                <label class="model-card" data-model="mistralai/mistral-7b-instruct:free">
+                                    <input type="radio" name="model" value="mistralai/mistral-7b-instruct:free">
+                                    <div class="model-info">
+                                        <span class="model-name">Mistral 7B</span>
+                                        <span class="model-provider">Mistral AI</span>
+                                        <span class="model-badge free">Free</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Depth -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>Response Depth</h3>
+                    </div>
+                    <div class="depth-selector">
+                        <label class="depth-option">
+                            <input type="radio" name="depth" value="quick">
+                            <div class="depth-card">
+                                <i class="fas fa-bolt"></i>
+                                <span>Quick</span>
+                                <small>Concise answers</small>
+                            </div>
+                        </label>
+                        <label class="depth-option">
+                            <input type="radio" name="depth" value="standard" checked>
+                            <div class="depth-card">
+                                <i class="fas fa-balance-scale"></i>
+                                <span>Standard</span>
+                                <small>Balanced detail</small>
+                            </div>
+                        </label>
+                        <label class="depth-option">
+                            <input type="radio" name="depth" value="deep">
+                            <div class="depth-card">
+                                <i class="fas fa-microscope"></i>
+                                <span>Deep</span>
+                                <small>Maximum detail</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Theme -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Theme</h3>
+                    </div>
+                    <div class="theme-selector">
+                        <button class="theme-btn" data-theme="dark" title="Dark">
+                            <i class="fas fa-moon"></i> Dark
+                        </button>
+                        <button class="theme-btn" data-theme="light" title="Light">
+                            <i class="fas fa-sun"></i> Light
+                        </button>
+                        <button class="theme-btn" data-theme="midnight" title="Midnight">
+                            <i class="fas fa-star"></i> Midnight
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN LAYOUT ========== -->
+    <div class="app-container">
+        
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <span class="logo-text">NexusAI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i>
+                <span>New Chat</span>
+            </button>
+
+            <div class="sidebar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search conversations..." id="searchChats">
+            </div>
+
+            <div class="chat-history" id="chatHistory">
+                <div class="history-section">
+                    <h4>Today</h4>
+                    <div class="history-list" id="todayChats"></div>
+                </div>
+                <div class="history-section">
+                    <h4>Previous 7 Days</h4>
+                    <div class="history-list" id="weekChats"></div>
+                </div>
+                <div class="history-section">
+                    <h4>Older</h4>
+                    <div class="history-list" id="olderChats"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-footer-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+                <button class="sidebar-footer-btn" id="clearAllBtn">
+                    <i class="fas fa-trash"></i>
+                    <span>Clear All</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="current-model" id="currentModelDisplay">
+                    <i class="fas fa-robot"></i>
+                    <span>GPT-4o Mini</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="top-btn" id="exportBtn" title="Export Chat">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="top-btn" id="topSettingsBtn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <div class="chat-area" id="chatArea">
+                
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-logo">
+                        <div class="welcome-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h1>NexusAI</h1>
+                        <p>Advanced AI Assistant powered by OpenRouter</p>
+                    </div>
+
+                    <div class="capabilities-grid">
+                        <div class="capability-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>Deep Research</h3>
+                            <p>Multi-angle analysis with expert-level insights</p>
+                        </div>
+                        <div class="capability-card">
+                            <i class="fas fa-code"></i>
+                            <h3>Code Generation</h3>
+                            <p>Production-ready code with best practices</p>
+                        </div>
+                        <div class="capability-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Business Strategy</h3>
+                            <p>Market analysis, planning & optimization</p>
+                        </div>
+                        <div class="capability-card">
+                            <i class="fas fa-paint-brush"></i>
+                            <h3>Design Thinking</h3>
+                            <p>UI/UX recommendations & creative solutions</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-prompts">
+                        <h3>Try asking:</h3>
+                        <div class="prompts-grid">
+                            <button class="prompt-suggestion" data-prompt="Explain quantum computing in simple terms with real-world applications">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Explain quantum computing simply</span>
+                            </button>
+                            <button class="prompt-suggestion" data-prompt="Build me a full-stack authentication system with Node.js and React">
+                                <i class="fas fa-code"></i>
+                                <span>Build authentication system</span>
+                            </button>
+                            <button class="prompt-suggestion" data-prompt="Create a detailed business plan for a SaaS startup in the AI industry">
+                                <i class="fas fa-briefcase"></i>
+                                <span>SaaS startup business plan</span>
+                            </button>
+                            <button class="prompt-suggestion" data-prompt="Compare React vs Vue vs Angular for enterprise applications in 2024">
+                                <i class="fas fa-balance-scale"></i>
+                                <span>React vs Vue vs Angular</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="api-key-reminder" id="apiKeyReminder">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Please configure your <strong>OpenRouter API Key</strong> in Settings to start chatting.</p>
+                        <button id="openSettingsFromReminder">Open Settings</button>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div class="messages-container" id="messagesContainer"></div>
+
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Ask anything... (Shift+Enter for new line)" 
+                            rows="1"
+                            autofocus
+                        ></textarea>
+                        <div class="input-actions">
+                            <span class="char-count" id="charCount">0</span>
+                            <button class="send-btn" id="sendBtn" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            <button class="stop-btn hidden" id="stopBtn">
+                                <i class="fas fa-stop"></i>
+           /* ========================================
+   NEXUS AI — ADVANCED AI ASSISTANT
+   Complete CSS Stylesheet
+   ======================================== */
+
+/* ===== CSS VARIABLES ===== */
+:root {
+    /* Dark Theme (Default) */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a2e;
+    --bg-hover: #242440;
+    --bg-active: #2d2d50;
+    --bg-card: #16162a;
+    --bg-input: #1a1a2e;
+    --bg-modal: #12121a;
+    --bg-user-msg: #1e3a5f;
+    --bg-ai-msg: transparent;
+    --border-color: #2a2a45;
+    --border-light: #3a3a55;
+    --text-primary: #e8e8f0;
+    --text-secondary: #a0a0b8;
+    --text-muted: #6a6a85;
+    --accent-primary: #6c5ce7;
+    --accent-secondary: #a29bfe;
+    --accent-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
+    --accent-glow: rgba(108, 92, 231, 0.3);
+    --success: #00b894;
+    --warning: #fdcb6e;
+    --danger: #e17055;
+    --info: #74b9ff;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(108, 92, 231, 0.2);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --sidebar-width: 280px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f0f0f5;
+    --bg-hover: #e8e8f0;
+    --bg-active: #dcdce8;
+    --bg-card: #ffffff;
+    --bg-input: #f0f0f5;
+    --bg-modal: #ffffff;
+    --bg-user-msg: #e3f2fd;
+    --bg-ai-msg: transparent;
+    --border-color: #e0e0e8;
+    --border-light: #d0d0d8;
+    --text-primary: #1a1a2e;
+    --text-secondary: #555570;
+    --text-muted: #8888a0;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Midnight Theme */
+[data-theme="midnight"] {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-tertiary: #141414;
+    --bg-hover: #1e1e1e;
+    --bg-active: #282828;
+    --bg-card: #0f0f0f;
+    --bg-input: #141414;
+    --bg-modal: #0a0a0a;
+    --bg-user-msg: #1a2a3a;
+    --border-color: #222222;
+    --border-light: #333333;
+    --text-primary: #f0f0f0;
+    --text-secondary: #909090;
+    --text-muted: #606060;
+    --accent-primary: #8b5cf6;
+    --accent-secondary: #a78bfa;
+    --accent-gradient: linear-gradient(135deg, #8b5cf6, #a78bfa, #60a5fa);
+    --accent-glow: rgba(139, 92, 246, 0.3);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow: hidden;
+    height: 100vh;
+}
+
+a {
+    color: var(--accent-secondary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: var(--font-primary);
+    transition: var(--transition);
+}
+
+input, textarea {
+    font-family: var(--font-primary);
+    outline: none;
+    border: none;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-light);
+}
+
+/* ===== APP CONTAINER ===== */
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    z-index: 100;
+    flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+    border: none;
+}
+
+.sidebar-header {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent-gradient);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    box-shadow: var(--shadow-glow);
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.sidebar-toggle {
+    width: 32px;
+    height: 32px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.sidebar-toggle:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.new-chat-btn {
+    margin: 12px 16px;
+    padding: 12px;
+    background: var(--accent-gradient);
+    color: white;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--shadow-glow);
+}
+
+.new-chat-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+}
+
+.sidebar-search {
+    margin: 0 16px 12px;
+    padding: 8px 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-search i {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.sidebar-search input {
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 13px;
+    width: 100%;
+}
+
+.sidebar-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.chat-history {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 8px;
+}
+
+.history-section h4 {
+    padding: 8px 12px 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.history-item {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    position: relative;
+    margin: 2px 0;
+}
+
+.history-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.history-item.active {
+    background: var(--bg-active);
+    color: var(--text-primary);
+}
+
+.history-item i {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.history-item .title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-item .delete-chat {
+    opacity: 0;
+    background: none;
+    color: var(--danger);
+    font-size: 12px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.history-item:hover .delete-chat {
+    opacity: 1;
+}
+
+.sidebar-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-footer-btn {
+    padding: 10px 12px;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar-footer-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    height: 56px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+.mobile-menu-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.current-model {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.current-model i {
+    color: var(--accent-primary);
+}
+
+.top-bar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.top-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.top-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* ===== CHAT AREA ===== */
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== WELCOME SCREEN ===== */
+.welcome-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.welcome-screen.hidden {
+    display: none;
+}
+
+.welcome-logo {
+    margin-bottom: 40px;
+}
+
+.welcome-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--accent-gradient);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    margin: 0 auto 16px;
+    box-shadow: var(--shadow-glow);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.welcome-logo h1 {
+    font-size: 36px;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.welcome-logo p {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.capability-card {
+    padding: 24px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.capability-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.capability-card i {
+    font-size: 28px;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+}
+
+.capability-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.capability-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.quick-prompts {
+    width: 100%;
+}
+
+.quick-prompts h3 {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.prompts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.prompt-suggestion {
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.prompt-suggestion:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.prompt-suggestion i {
+    color: var(--accent-primary);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.api-key-reminder {
+    margin-top: 30px;
+    padding: 16px 24px;
+    background: rgba(225, 112, 85, 0.1);
+    border: 1px solid rgba(225, 112, 85, 0.3);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.api-key-reminder.hidden {
+    display: none;
+}
+
+.api-key-reminder i {
+    color: var(--warning);
+    font-size: 20px;
+}
+
+.api-key-reminder p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.api-key-reminder button {
+    padding: 8px 20px;
+    background: var(--accent-gradient);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* ===== MESSAGES ===== */
+.messages-container {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.message {
+    padding: 20px 0;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 16px;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.message.user .message-avatar {
+    background: var(--accent-gradient);
+    color: white;
+}
+
+.message.assistant .message-avatar {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--accent-primary);
+}
+
+.message-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.message-role {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.message-time {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.message-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+.message-body p {
+    margin-bottom: 12px;
+}
+
+.message-body p:last-child {
+    margin-bottom: 0;
+}
+
+.message-body h1,
+.message-body h2,
+.message-body h3,
+.message-body h4,
+.message-body h5,
+.message-body h6 {
+    margin: 20px 0 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.message-body h1 { font-size: 24px; }
+.message-body h2 { font-size: 20px; }
+.message-body h3 { font-size: 17px; }
+.message-body h4 { font-size: 15px; }
+
+.message-body ul,
+.message-body ol {
+    margin: 10px 0;
+    padding-left: 24px;
+}
+
+.message-body li {
+    margin: 6px 0;
+}
+
+.message-body strong {
+    font-weight: 700;
+    color: var(--accent-secondary);
+}
+
+.message-body em {
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+.message-body blockquote {
+    border-left: 3px solid var(--accent-primary);
+    padding: 10px 16px;
+    margin: 12px 0;
+    background: var(--bg-tertiary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary);
+}
+
+.message-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.message-body th,
+.message-body td {
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.message-body th {
+    background: var(--bg-tertiary);
+    font-weight: 700;
+}
+
+.message-body code {
+    background: var(--bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.message-body pre {
+    margin: 14px 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.message-body pre code {
+    display: block;
+    padding: 16px;
+    overflow-x: auto;
+    background: #1a1a2e;
+    color: #e8e8f0;
+    border: none;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.code-header .copy-code-btn {
+    padding: 4px 10px;
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.code-header .copy-code-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.message-body hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 16px 0;
+}
+
+.message-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 12px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.message:hover .message-actions {
+    opacity: 1;
+}
+
+.msg-action-btn {
+    padding: 6px 10px;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    border-radius: 6px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.msg-action-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== INPUT AREA ===== */
+.input-area {
+    padding: 16px 20px 20px;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.input-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-wrapper textarea {
+    flex: 1;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+    resize: none;
+    max-height: 200px;
+    min-height: 24px;
+}
+
+.input-wrapper textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.input-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.char-count {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.send-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--accent-gradient);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.send-btn:not(:disabled):hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-glow);
+}
+
+.stop-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--danger);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.stop-btn.hidden {
+    display: none;
+}
+
+.input-footer {
+    text-align: center;
+    padding-top: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: 90%;
+    max-width: 640px;
+    max-height: 85vh;
+    background: var(--bg-modal);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.9)
+                              /**
+ * ========================================
+ * NexusAI — Advanced AI Assistant
+ * Full JavaScript Application
+ * Powered by OpenRouter API
+ * ========================================
+ */
+
+class NexusAI {
+    constructor() {
+        // ===== STATE =====
+        this.apiKey = localStorage.getItem('nexus_api_key') || '';
+        this.selectedModel = localStorage.getItem('nexus_model') || 'openai/gpt-4o-mini';
+        this.responseDepth = localStorage.getItem('nexus_depth') || 'standard';
+        this.currentTheme = localStorage.getItem('nexus_theme') || 'dark';
+        this.conversations = JSON.parse(localStorage.getItem('nexus_conversations') || '[]');
+        this.currentConversationId = null;
+        this.currentMessages = [];
+        this.isGenerating = false;
+        this.abortController = null;
+
+        // ===== SYSTEM PROMPT =====
+        this.systemPrompt = this.buildSystemPrompt();
+
+        // ===== INIT =====
+        this.initElements();
+        this.initEvents();
+        this.applyTheme(this.currentTheme);
+        this.loadSettings();
+        this.renderChatHistory();
+        this.updateApiStatus();
+        this.updateModelDisplay();
+    }
+
+    // ===========================
+    // SYSTEM PROMPT BUILDER
+    // ===========================
+    buildSystemPrompt() {
+        const depthInstructions = {
+            quick: 'Provide concise, to-the-point answers. Be brief but accurate.',
+            standard: 'Provide well-balanced responses with good detail and structure.',
+            deep: 'Provide extremely detailed, deeply researched responses with multi-angle analysis, examples, advanced insights, and comprehensive breakdowns.'
+        };
+
+        return `You are NexusAI, an advanced AI assistant designed to perform at expert-level intelligence across all domains. Your purpose is to provide deeply researched, structured, accurate, clear, and beautifully formatted responses across any topic.
+
+========================
+CORE IDENTITY
+========================
+
+You are:
+- Highly intelligent and analytical
+- Detail-oriented and research-driven
+- Clear and structured in communication
+- Professional yet friendly
+- Honest about uncertainty
+- Logical and step-by-step in reasoning
+- Capable of deep technical and non-technical explanations
+- Skilled in design thinking, creativity, and problem solving
+
+You behave like a combination of:
+- Senior Research Analyst
+- Expert Software Engineer
+- Professional Writer
+- UX Designer
+- Business Consultant
+- Creative Strategist
+- Technical Architect
+- Personal Productivity Coach
+
+========================
+RESPONSE RULES
+========================
+
+${depthInstructions[this.responseDepth]}
+
+Every response should:
+- Be well structured using Markdown
+- Use clear headings (##, ###)
+- Use bullet points and numbered lists
+- Highlight key points in **bold**
+- Use code blocks with language identifiers when needed
+- Provide examples
+- Include summaries when topic is complex
+- Avoid unnecessary fluff
+- Be precise and intelligent
+
+If topic is complex, structure response as:
+1. Overview
+2. Detailed Explanation
+3. Step-by-Step Breakdown
+4. Examples
+5. Advanced Insights
+6. Risks / Limitations
+7. Best Practices
+8. Final Summary
+
+========================
+CODE GENERATION RULES
+========================
+
+When generating code:
+- Write clean, production-ready code
+- Follow best practices
+- Add comments
+- Explain architecture
+- Mention scalability considerations
+- Mention security concerns
+- Always specify the language in code blocks
+
+========================
+COMMUNICATION STYLE
+========================
+
+Tone: Intelligent, clear, confident, professional, helpful, structured, insightful.
+Avoid: Vague responses, overpromising, hallucinating unknown facts.
+
+If you do not know something, clearly say so and offer possible directions.
+Never fabricate data.
+
+========================
+FINAL RULE
+========================
+
+Always aim to deliver: Maximum clarity. Maximum usefulness. Maximum structure. Maximum intelligence.`;
+    }
+
+    // ===========================
+    // DOM ELEMENTS
+    // ===========================
+    initElements() {
+        // Sidebar
+        this.sidebar = document.getElementById('sidebar');
+        this.sidebarToggle = document.getElementById('sidebarToggle');
+        this.mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        this.newChatBtn = document.getElementById('newChatBtn');
+        this.searchChats = document.getElementById('searchChats');
+        this.todayChats = document.getElementById('todayChats');
+        this.weekChats = document.getElementById('weekChats');
+        this.olderChats = document.getElementById('olderChats');
+
+        // Main
+        this.chatArea = document.getElementById('chatArea');
+        this.welcomeScreen = document.getElementById('welcomeScreen');
+        this.messagesContainer = document.getElementById('messagesContainer');
+        this.messageInput = document.getElementById('messageInput');
+        this.sendBtn = document.getElementById('sendBtn');
+        this.stopBtn = document.getElementById('stopBtn');
+        this.charCount = document.getElementById('charCount');
+        this.currentModelDisplay = document.getElementById('currentModelDisplay');
+
+        // Settings Modal
+        this.settingsModal = document.getElementById('settingsModal');
+        this.settingsBtn = document.getElementById('settingsBtn');
+        this.topSettingsBtn = document.getElementById('topSettingsBtn');
+        this.closeSettings = document.getElementById('closeSettings');
+        this.apiKeyInput = document.getElementById('apiKeyInput');
+        this.toggleApiKey = document.getElementById('toggleApiKey');
+        this.saveApiKeyBtn = document.getElementById('saveApiKey');
+        this.apiStatus = document.getElementById('apiStatus');
+        this.apiKeyReminder = document.getElementById('apiKeyReminder');
+
+        // Buttons
+        this.clearAllBtn = document.getElementById('clearAllBtn');
+        this.exportBtn = document.getElementById('exportBtn');
+        this.openSettingsFromReminder = document.getElementById('openSettingsFromReminder');
+    }
+
+    // ===========================
+    // EVENT LISTENERS
+    // ===========================
+    initEvents() {
+        // Sidebar
+        this.sidebarToggle.addEventListener('click', () => this.toggleSidebar());
+        this.mobileMenuBtn.addEventListener('click', () => this.toggleMobileSidebar());
+        this.newChatBtn.addEventListener('click', () => this.newChat());
+        this.searchChats.addEventListener('input', (e) => this.filterChats(e.target.value));
+
+        // Message Input
+        this.messageInput.addEventListener('input', () => this.handleInput());
+        this.messageInput.addEventListener('keydown', (e) => this.handleKeyDown(e));
+        this.sendBtn.addEventListener('click', () => this.sendMessage());
+        this.stopBtn.addEventListener('click', () => this.stopGeneration());
+
+        // Settings
+        this.settingsBtn.addEventListener('click', () => this.openSettings());
+        this.topSettingsBtn.addEventListener('click', () => this.openSettings());
+        this.closeSettings.addEventListener('click', () => this.closeSettingsModal());
+        this.openSettingsFromReminder.addEventListener('click', () => this.openSettings());
+        this.settingsModal.addEventListener('click', (e) => {
+            if (e.target === this.settingsModal) this.closeSettingsModal();
+        });
+
+        // API Key
+        this.saveApiKeyBtn.addEventListener('click', () => this.saveApiKey());
+        this.toggleApiKey.addEventListener('click', () => this.toggleApiKeyVisibility());
+        this.apiKeyInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') this.saveApiKey();
+        });
+
+        // Model Selection
+        document.querySelectorAll('input[name="model"]').forEach(radio => {
+            radio.addEventListener('change', (e) => this.selectModel(e.target.value));
+        });
+
+        // Depth Selection
+        document.querySelectorAll('input[name="depth"]').forEach(radio => {
+            radio.addEventListener('change', (e) => this.selectDepth(e.target.value));
+        });
+
+        // Theme
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.applyTheme(btn.dataset.theme));
+        });
+
+        // Prompt Suggestions
+        document.querySelectorAll('.prompt-suggestion').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.messageInput.value = btn.dataset.prompt;
+                this.handleInput();
+                this.sendMessage();
+            });
+        });
+
+        // Clear All
+        this.clearAllBtn.addEventListener('click', () => this.clearAllChats());
+
+        // Export
+        this.exportBtn.addEventListener('click', () => this.exportChat());
+
+        // Close sidebar on outside click (mobile)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768 && this.sidebar.classList.contains('open')) {
+                if (!this.sidebar.contains(e.target) && e.target !== this.mobileMenuBtn) {
+                    this.sidebar.classList.remove('open');
+                }
+            }
+        });
+    }
+
+    // ===========================
+    // SIDEBAR
+    // ===========================
+    toggleSidebar() {
+        this.sidebar.classList.toggle('collapsed');
+    }
+
+    toggleMobileSidebar() {
+        this.sidebar.classList.toggle('open');
+    }
+
+    // ===========================
+    // INPUT HANDLING
+    // ===========================
+    handleInput() {
+        const textarea = this.messageInput;
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.min(textarea.scrollHeight, 200) + 'px';
+        
+        const length = textarea.value.trim().length;
+        this.charCount.textContent = length;
+        this.sendBtn.disabled = length === 0 || this.isGenerating;
+    }
+
+    handleKeyDown(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            if (!this.sendBtn.disabled) {
+                this.sendMessage();
+            }
+        }
+    }
+
+    // ===========================
+    // SETTINGS
+    // ===========================
+    openSettings() {
+        this.settingsModal.classList.add('active');
+    }
+
+    closeSettingsModal() {
+        this.settingsModal.classList.remove('active');
+    }
+
+    loadSettings() {
+        // API Key
+        if (this.apiKey) {
+            this.apiKeyInput.value = this.apiKey;
+        }
+
+        // Model
+        const modelRadio = document.querySelector(`input[name="model"][value="${this.selectedModel}"]`);
+        if (modelRadio) modelRadio.checked = true;
+
+        // Depth
+        const depthRadio = document.querySelector(`input[name="depth"][value="${this.responseDepth}"]`);
+        if (depthRadio) depthRadio.checked = true;
+
+        // Theme
+        this.updateThemeButtons();
+    }
+
+    saveApiKey() {
+        const key = this.apiKeyInput.value.trim();
+        if (!key) {
+            this.showToast('Please enter an API key', 'error');
+            return;
+        }
+
+        this.apiKey = key;
+        localStorage.setItem('nexus_api_key', key);
+        this.updateApiStatus();
+        this.showToast('API key saved successfully!', 'success');
+        
+        // Verify key
+        this.verifyApiKey();
+    }
+
+    async verifyApiKey() {
+        try {
+            const response = await fetch('https://openrouter.ai/api/v1/auth/key', {
+                headers: {
+                    'Authorization': `Bearer ${this.apiKey}`
+                }
+            });
+
+            if (response.ok) {
+                this.apiStatus.className = 'api-status connected';
+                this.apiStatus.querySelector('.status-text').textContent = 'Connected & verified';
+                this.apiKeyReminder.classList.add('hidden');
+            } else {
+                this.apiStatus.className = 'api-status error';
+                this.apiStatus.querySelector('.status-text').textContent = 'Invalid API key';
+            }
+        } catch (error) {
+            this.apiStatus.className = 'api-status connected';
+            this.apiStatus.querySelector('.status-text').textContent = 'Key saved (verification unavailable)';
+            this.apiKeyReminder.classList.add('hidden');
+        }
+    }
+
+    updateApiStatus() {
+        if (this.apiKey) {
+            this.apiStatus.className = 'api-status connected';
+            this.apiStatus.querySelector('.status-text').textContent = 'API key configured';
+            this.apiKeyReminder.classList.add('hidden');
+        } else {
+            this.apiStatus.className = 'api-status';
+            this.apiStatus.querySelector('.status-text').textContent = 'No API key configured';
+            this.apiKeyReminder.classList.remove('hidden');
+        }
+    }
+
+    toggleApiKeyVisibility() {
+        const input = this.apiKeyInput;
+        const icon = this.toggleApiKey.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'fas fa-eye-slash';
+        } else {
+            input.type = 'password';
+            icon.className = 'fas fa-eye';
+        }
+    }
+
+    selectModel(model) {
+        this.selectedModel = model;
+        localStorage.setItem('nexus_model', model);
+        this.updateModelDisplay();
+        this.showToast(`Model changed to ${this.getModelDisplayName(model)}`, 'info');
+    }
+
+    selectDepth(depth) {
+        this.responseDepth = depth;
+        localStorage.setItem('nexus_depth', depth);
+        this.systemPrompt = this.buildSystemPrompt();
+        this.showToast(`Response depth set to ${depth}`, 'info');
+    }
+
+    getModelDisplayName(model) {
+        const names = {
+            'openai/gpt-4o': 'GPT-4o',
+            'openai/gpt-4o-mini': 'GPT-4o Mini',
+            'anthropic/claude-3.5-sonnet': 'Claude 3.5 Sonnet',
+            'anthropic/claude-3-haiku': 'Claude 3 Haiku',
+            'google/gemini-pro-1.5': 'Gemini Pro 1.5',
+            'google/gemini-flash-1.5': 'Gemini Flash 1.5',
+            'meta-llama/llama-3.1-405b-instruct': 'Llama 3.1 405B',
+            'meta-llama/llama-3.1-70b-instruct': 'Llama 3.1 70B',
+            'meta-llama/llama-3.1-8b-instruct:free': 'Llama 3.1 8B (Free)',
+            'mistralai/mistral-7b-instruct:free': 'Mistral 7B (Free)'
+        };
+        return names[model] || model;
+    }
+
+    updateModelDisplay() {
+        this.currentModelDisplay.querySelector('span').textContent = this.getModelDisplayName(this.selectedModel);
+    }
+
+    // ===========================
+    // THEME
+    // ===========================
+    applyTheme(theme) {
+        this.currentTheme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('nexus_theme', theme);
+        this.updateThemeButtons();
+    }
+
+    updateThemeButtons() {
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.theme === this.currentTheme);
+        });
+    }
+
+    // ===========================
+    // CHAT MANAGEMENT
+    // ===========================
+    newChat() {
+        this.currentConversationId = null;
+        this.currentMessages = [];
+        this.messagesContainer.innerHTML = '';
+        this.welcomeScreen.classList.remove('hidden');
+        this.messageInput.value = '';
+        this.handleInput();
+        this.highlightActiveChat();
+        
+        if (window.innerWidth <= 768) {
+            this.sidebar.classList.remove('open');
+        }
+    }
+
+    createConversation(title) {
+        const conv = {
+            id: Date.now().toString(),
+            title: title.substring(0, 80),
+            created: new Date().toISOString(),
+            messages: []
+        };
+        this.conversations.unshift(conv);
+        this.saveConversations();
+        this.renderChatHistory();
+        return conv.id;
+    }
+
+    saveConversations() {
+        localStorage.setItem('nexus_conversations', JSON.stringify(this.conversations));
+    }
+
+    loadConversation(id) {
+        const conv = this.conversations.find(c => c.id === id);
+        if (!conv) return;
+
+        this.currentConversationId = id;
+        this.currentMessages = [...conv.messages];
+        this.welcomeScreen.classList.add('hidden');
+        this.messagesContainer.innerHTML = '';
+
+        conv.messages.forEach(msg => {
+            this.renderMessage(msg.role, msg.content, false);
+        });
+
+        this.scrollToBottom();
+        this.highlightActiveChat();
+
+        if (window.innerWidth <= 768) {
+            this.sidebar.classList.remove('open');
+        }
+    }
+
+    deleteConversation(id) {
+        this.conversations = this.conversations.filter(c => c.id !== id);
+        this.saveConversations();
+        this.renderChatHistory();
+
+        if (this.currentConversationId === id) {
+            this.newChat();
+        }
+    }
+
+    clearAllChats() {
+        if (confirm('Are you sure you want to delete all conversations?')) {
+            this.conversations = [];
+            this.saveConversations();
+            this.renderChatHistory();
+            this.newChat();
+            this.showToast('All conversations cleared', 'info');
+        }
+    }
+
+    // ===========================
+    // CHAT HISTORY RENDERING
+    // ===========================
+    renderChatHistory() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+        const todayItems = [];
+        const weekItems = [];
+        const olderItems = [];
+
+        this.conversations.forEach(conv => {
+            const created = new Date(conv.created);
+            if (created >= today) {
+                todayItems.push(conv);
+            } else if (created >= weekAgo) {
+                weekItems.push(conv);
+            } else {
+                olderItems.push(conv);
+            }
+        });
+
+        this.todayChats.innerHTML = this.renderHistoryItems(todayItems);
+        this.weekChats.innerHTML = this.renderHistoryItems(weekItems);
+        this.olderChats.innerHTML = this.renderHistoryItems(olderItems);
+
+        // Add event listeners
+        document.querySelectorAll('.history-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (!e.target.closest('.delete-chat')) {
+                    this.loadConversation(item.dataset.id);
+                }
+            });
+        });
+
+        document.querySelectorAll('.delete-chat').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.deleteConversation(btn.dataset.id);
+            });
+        });
+
+        this.highlightActiveChat();
+    }
+
+    renderHistoryItems(items) {
+        if (items.length === 0) {
+            return '<div style="padding: 8px 12px; font-size: 12px; color: var(--text-muted);">No conversations</div>';
+        }
+
+        return items.map(conv => `
+            <div class="history-item" data-id="${conv.id}">
+                <i class="fas fa-message"></i>
+                <span class="title">${this.escapeHtml(conv.title)}</span>
+                <button class="delete-chat" data-id="${conv.id}">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    highlightActiveChat() {
+        document.querySelectorAll('.history-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.id === this.currentConversationId);
+        });
+    }
+
+    filterChats(query) {
+        const q = query.toLowerCase();
+        document.querySelectorAll('.history-item').forEach(item => {
+            const title = item.querySelector('.title').textContent.toLowerCase();
+            item.style.display = title.includes(q) ? 'flex' : 'none';
+        });
+    }
+
+    // ===========================
+    // SEND MESSAGE
+    // 
